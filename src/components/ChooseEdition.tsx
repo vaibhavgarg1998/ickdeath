@@ -1,5 +1,6 @@
 import { AssetImage } from "@/components/AssetImage";
 import { BuyNowButton } from "@/components/BuyNowButton";
+import { PackagesShipped } from "@/components/PackagesShipped";
 import type { TrackedButtonId } from "@/lib/analytics";
 import { COLORWAYS } from "@/lib/product";
 
@@ -58,6 +59,8 @@ export function ChooseEdition() {
           </BuyNowButton>
         ))}
       </div>
+
+      <PackagesShipped />
     </section>
   );
 }

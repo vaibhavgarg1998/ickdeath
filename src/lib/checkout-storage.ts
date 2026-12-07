@@ -7,7 +7,7 @@ import {
 } from "@/lib/product";
 
 /** Bump when draft shape / defaults change so stale carts don't stick. */
-const DRAFT_KEY = "ickdeath_checkout_draft_v2";
+const DRAFT_KEY = "ickdeath_checkout_draft_v3";
 const ORDER_KEY = "ickdeath_last_order";
 
 const draftListeners = new Set<() => void>();
@@ -15,8 +15,8 @@ const orderListeners = new Set<() => void>();
 
 export function emptyDraft(): CheckoutDraft {
   return {
-    lines: [],
-    quantity: 0,
+    lines: [{ colorway: DEFAULT_COLORWAY, quantity: 1 }],
+    quantity: 1,
     colorway: DEFAULT_COLORWAY,
     contact: { name: "", phone: "", email: "" },
     address: { line1: "", line2: "", pincode: "", city: "", state: "" },
