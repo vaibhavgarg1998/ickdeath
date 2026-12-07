@@ -1,5 +1,6 @@
 import { AssetImage } from "@/components/AssetImage";
 import { BuyNowButton } from "@/components/BuyNowButton";
+import { formatINR, PRODUCT } from "@/lib/product";
 
 const heroBoxes = [
   {
@@ -86,7 +87,7 @@ export function Hero() {
         trackId="hero_buy_now"
         className="mt-6 inline-flex h-12 w-full items-center justify-center bg-neon px-6 font-[family-name:var(--font-anton)] text-lg uppercase tracking-[0.08em] text-bg transition-opacity hover:opacity-90 sm:mt-8 sm:h-14 sm:w-auto sm:px-8 sm:text-xl md:mt-10 md:h-[72px] md:min-w-[280px] md:text-[32px]"
       >
-        Buy Now
+        Buy Now @ {formatINR(PRODUCT.unitPricePaise)}
       </BuyNowButton>
     </section>
   );

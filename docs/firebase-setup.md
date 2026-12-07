@@ -33,7 +33,7 @@ NEXT_PUBLIC_ORDERS_WEBHOOK_URL=
 
 - Customers: **Buy Now** → `/checkout/` → order is written to Firestore `orders/{orderId}`
 - Customers: **Track order** → `/track/` → lookup by order ID or mobile number
-- Admin: open `/admin/` → sign in → **Orders** (fulfillment) or **Analytics** (edition popularity + button clicks)
+- Admin: open `/admin/` → sign in → **Orders** (fulfillment), **Shipped** (homepage package count), or **Analytics** (edition popularity + button clicks)
 - Status changes send WhatsApp when Cloud API is configured — `docs/whatsapp-setup.md`
 
 After changing `firestore.rules`, paste them into Firestore → Rules → Publish. Guest tracking needs:
@@ -42,6 +42,7 @@ After changing `firestore.rules`, paste them into Firestore → Rules → Publis
 - `allow list` when `contact.phone` is at least 10 characters (track by mobile number)
 - `analytics/{docId}` create/update for guests (button click counters); read for signed-in admins
 - `restaurantSubscriptions/{id}` create for guests (monthly restaurant signup); read and status update for signed-in admins
+- `siteStats/packagesShipped` public read; signed-in admins set `count` (homepage packages shipped)
 - Republish after this change or mobile lookup / analytics / restaurant signups will keep failing
 
 ## 4. Notes

@@ -70,6 +70,21 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // Homepage "packages shipped" counter. Anyone can read it; only a signed-in admin can set it.
+    match /siteStats/packagesShipped {
+      allow get: if true;
+      allow list: if false;
+      allow create, update: if request.auth != null
+        && request.resource.data.keys().hasOnly(['count', 'updatedAt'])
+        && request.resource.data.count is int
+        && request.resource.data.count >= 0
+        && request.resource.data.count <= 10000000
+        && request.resource.data.updatedAt is string
+        && request.resource.data.updatedAt.size() >= 20
+        && request.resource.data.updatedAt.size() <= 40;
+      allow delete: if false;
+    }
+
     // Storefront button-click counters. Guests may increment; only admins read.
     match /analytics/{docId} {
       allow create, update: if true;

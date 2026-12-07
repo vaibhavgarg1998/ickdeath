@@ -97,11 +97,30 @@ body {
   animation: rise-in 0.8s ease-out 0.24s both;
 }
 
+@keyframes count-bar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-count-bar {
+  transform-origin: left center;
+  animation: count-bar 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-rise,
   .animate-rise-delay-1,
   .animate-rise-delay-2,
-  .animate-glow-pulse {
+  .animate-glow-pulse,
+  .animate-count-bar {
     animation: none;
+  }
+
+  .animate-count-bar {
+    transform: scaleX(1);
   }
 }

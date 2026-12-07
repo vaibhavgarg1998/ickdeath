@@ -90,10 +90,16 @@ export function CheckoutWizard() {
     const edition = new URLSearchParams(window.location.search).get("edition");
     const current = getCheckoutDraftSnapshot();
     if (isColorwayId(edition) && current.colorway !== edition) {
-      // Deep link only focuses the edition — quantity stays user-controlled.
+      const seeded =
+        current.lines.length === 1 &&
+        current.lines[0]?.quantity === 1 &&
+        current.lines[0]?.colorway === current.colorway;
       saveCheckoutDraft({
         ...current,
         colorway: edition,
+        ...(seeded
+          ? { lines: [{ colorway: edition, quantity: 1 }], quantity: 1 }
+          : {}),
       });
     }
   }, []);
