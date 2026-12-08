@@ -29,6 +29,11 @@ const links: {
     trackId: "nav_how_to_use",
   },
   {
+    href: `${withBasePath("/")}#faq`,
+    label: "FAQ",
+    trackId: "nav_faq",
+  },
+  {
     href: `${withBasePath("/")}#restaurants`,
     label: "Restaurants",
     trackId: "nav_restaurants",

@@ -29,6 +29,7 @@ export const TRACKED_BUTTONS = [
   { id: "nav_product", label: "Nav — About Us" },
   { id: "nav_contact", label: "Nav — Contact Us" },
   { id: "nav_how_to_use", label: "Nav — How to use" },
+  { id: "nav_faq", label: "Nav — FAQ" },
   { id: "nav_track_order", label: "Nav — Track order" },
   { id: "nav_restaurants", label: "Nav — Restaurants" },
   { id: "restaurant_subscribe", label: "Restaurants — Request monthly plan" },

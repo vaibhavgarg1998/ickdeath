@@ -4,7 +4,7 @@ import { useState, type FormEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { useAdminAuth } from "@/components/admin/AdminAuthProvider";
 
-export type AdminTab = "orders" | "analytics" | "restaurants" | "shipped";
+export type AdminTab = "orders" | "analytics" | "restaurants" | "shipped" | "faq";
 
 export function AdminShell({
   children,
@@ -32,11 +32,12 @@ export function AdminShell({
       </header>
       <main className="mx-auto w-full max-w-6xl px-4 py-8">
         {tab && onTabChange ? (
-          <nav className="mb-6 flex gap-2 border-b border-white/10 pb-px">
+          <nav className="mb-6 flex flex-wrap gap-2 border-b border-white/10 pb-px">
             {(
               [
                 { id: "orders", label: "Orders" },
                 { id: "shipped", label: "Shipped" },
+                { id: "faq", label: "FAQ" },
                 { id: "analytics", label: "Analytics" },
                 { id: "restaurants", label: "Restaurants" },
               ] as const
