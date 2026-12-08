@@ -77,7 +77,9 @@ export function PackagesShipped() {
       className="group mt-8 w-full border border-white/15 bg-[#141414] px-5 py-6 text-left transition duration-300 hover:-translate-y-0.5 hover:border-neon focus-visible:border-neon focus-visible:outline-none sm:mt-12 sm:px-8 sm:py-8"
     >
       <p className="font-[family-name:var(--font-bebas)] text-[clamp(3.5rem,10vw,7.5rem)] leading-none text-neon transition duration-300 group-hover:[text-shadow:0_0_28px_var(--neon-glow)] group-focus-visible:[text-shadow:0_0_28px_var(--neon-glow)]">
-        <span aria-hidden>{formatShippedCount(shown)}</span>
+        <span aria-hidden className="whitespace-nowrap">
+          {formatShippedCount(shown)}
+        </span>
       </p>
       <div className="mt-3 flex flex-wrap items-end justify-between gap-3">
         <div>
