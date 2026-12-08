@@ -5,6 +5,7 @@ import { useAdminAuth } from "@/components/admin/AdminAuthProvider";
 import { AdminAnalyticsPanel } from "@/components/admin/AdminAnalyticsPanel";
 import { AdminOrdersPanel } from "@/components/admin/AdminOrdersPanel";
 import { AdminRestaurantsPanel } from "@/components/admin/AdminRestaurantsPanel";
+import { AdminFaqPanel } from "@/components/admin/AdminFaqPanel";
 import { AdminShippedPanel } from "@/components/admin/AdminShippedPanel";
 import {
   AdminLoginForm,
@@ -65,6 +66,8 @@ export function AdminApp() {
         <AdminOrdersPanel />
       ) : tab === "shipped" ? (
         <AdminShippedPanel />
+      ) : tab === "faq" ? (
+        <AdminFaqPanel />
       ) : tab === "restaurants" ? (
         <AdminRestaurantsPanel />
       ) : (

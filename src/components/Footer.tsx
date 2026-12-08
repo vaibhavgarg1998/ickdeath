@@ -38,6 +38,12 @@ export function Footer() {
             Contact Us
           </Link>
           <a
+            href={`${withBasePath("/")}#faq`}
+            className="transition-colors hover:text-neon"
+          >
+            FAQ
+          </a>
+          <a
             href={`${withBasePath("/")}#restaurants`}
             className="transition-colors hover:text-neon"
           >

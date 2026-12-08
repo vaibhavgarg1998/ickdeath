@@ -85,6 +85,21 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // Homepage FAQ. Anyone can read it. A signed-in admin replaces the list.
+    // Item text limits are enforced in the admin client; only trusted admins can sign in.
+    match /siteContent/faq {
+      allow get: if true;
+      allow list: if false;
+      allow create, update: if request.auth != null
+        && request.resource.data.keys().hasOnly(['items', 'updatedAt'])
+        && request.resource.data.items is list
+        && request.resource.data.items.size() <= 30
+        && request.resource.data.updatedAt is string
+        && request.resource.data.updatedAt.size() >= 20
+        && request.resource.data.updatedAt.size() <= 40;
+      allow delete: if false;
+    }
+
     // Storefront button-click counters. Guests may increment; only admins read.
     match /analytics/{docId} {
       allow create, update: if true;
