@@ -12,7 +12,8 @@ export const SHIPPED_PACKAGES_DOC = "packagesShipped";
 const MAX_SHIPPED_PACKAGES = 10_000_000;
 
 export function formatShippedCount(count: number): string {
-  return Math.max(0, Math.floor(count)).toLocaleString("en-IN");
+  const formatted = Math.max(0, Math.floor(count)).toLocaleString("en-IN");
+  return `${formatted} +`;
 }
 
 function readCount(value: unknown): number {
